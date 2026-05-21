@@ -10,11 +10,25 @@ Route::get('/', function () {
 
 Route::get('/home', [HomeController::class, 'profile']);
 Route::get('/profile', [HomeController::class, 'profile']);
-Route::get('/about', [HomeController::class, 'about']);
-Route::get('/project', [HomeController::class, 'project']);
-Route::get('/contact', [HomeController::class, 'contact']);
 
-Route::get('/education', [EducationHistoryController::class, 'index']);
+/*
+|--------------------------------------------------------------------------
+| EDUCATION CRUD
+|--------------------------------------------------------------------------
+*/
 
-Route::get('/education/create', [EducationHistoryController::class, 'create'])
-    ->name('educations.create');
+Route::get('/education', [EducationHistoryController::class, 'index'])
+    ->name('education.index');
+
+
+
+Route::post('/education', [EducationHistoryController::class, 'store'])
+    ->name('education.store');
+
+
+
+Route::put('/education/{id}', [EducationHistoryController::class, 'update'])
+    ->name('education.update');
+
+Route::delete('/education/{id}', [EducationHistoryController::class, 'destroy'])
+    ->name('education.destroy');
