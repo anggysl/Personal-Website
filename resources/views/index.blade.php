@@ -7,7 +7,7 @@
     <title>Education History</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
-
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <style>
         * {
             margin: 0;
@@ -37,71 +37,56 @@
             height: 100vh;
 
             position: fixed;
-            left: 0;
+            right: 0;
             top: 0;
 
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(25px);
+            background: rgba(255, 255, 255, 0.06);
 
-            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
 
-            padding: 30px 20px;
+            border-left: 1px solid rgba(255, 255, 255, 0.12);
+
+            box-shadow:
+                -10px 0 40px rgba(0, 0, 0, 0.35),
+                inset 1px 0 0 rgba(255, 255, 255, 0.08);
+
+            padding: 100px 20px 40px;
 
             z-index: 1000;
 
             transition: 0.4s;
-        }
 
-        .sidebar.close {
-            width: 90px;
-        }
+            transform: translateX(0);
 
-        .sidebar.close nav a {
-            opacity: 0;
-            pointer-events: none;
-        }
+            display: flex;
+            flex-direction: column;
 
-        .sidebar.close+.main-content {
-            margin-left: 90px;
-            width: calc(100% - 90px);
-        }
-
-        .main-content {
-            margin-left: 240px;
-            width: calc(100% - 240px);
-
-            padding: 40px;
-
-            transition: 0.4s;
-        }
-
-        .menu-toggle {
-            font-size: 34px;
-            color: #ffd7b4;
-
-            text-align: center;
-
-            margin-bottom: 50px;
-
-            cursor: pointer;
+            overflow: hidden;
         }
 
         .sidebar nav {
             display: flex;
             flex-direction: column;
-            gap: 18px;
+
+            gap: 20px;
+
+            margin-top: 80px;
         }
 
         .sidebar nav a {
-            text-decoration: none;
-            color: #ffd7b4;
+            text-decoration: none !important;
+            color: #ffd7b4 !important;
 
-            padding: 14px 18px;
-            border-radius: 14px;
+            padding: 16px 20px;
+
+            border-radius: 16px;
 
             background: rgba(255, 255, 255, 0.05);
 
             border: 1px solid rgba(255, 255, 255, 0.08);
+
+            display: block;
 
             transition: all 0.3s ease;
         }
@@ -109,7 +94,64 @@
         .sidebar nav a:hover {
             background: rgba(255, 255, 255, 0.12);
 
-            transform: translateX(5px);
+            transform: translateX(-5px);
+
+            color: white !important;
+        }
+
+        .sidebar nav a i {
+            margin-right: 10px;
+
+            font-size: 18px;
+        }
+
+        .sidebar.close {
+            transform: translateX(100%);
+        }
+
+        /* TOGGLE */
+
+        .menu-toggle {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+
+            width: 55px;
+            height: 55px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-size: 28px;
+
+            border-radius: 16px;
+
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+
+            border: 1px solid rgba(255, 255, 255, 0.1);
+
+            color: #ffd7b4;
+
+            cursor: pointer;
+
+            z-index: 1100;
+
+            transition: 0.3s;
+        }
+
+        .menu-toggle:hover {
+            background: rgba(255, 255, 255, 0.15);
+
+            transform: scale(1.05);
+        }
+
+        /* MAIN */
+
+        .main-content {
+            padding: 40px;
+            transition: 0.4s;
         }
 
         /* HEADER */
@@ -216,26 +258,60 @@
 
         .edit-btn {
             padding: 9px 16px;
+
             border-radius: 10px;
 
             background: rgba(250, 204, 21, 0.15);
+
             border: 1px solid rgba(250, 204, 21, 0.3);
 
             color: #fde68a;
 
             cursor: pointer;
+
+            transition: all 0.3s ease;
+
+            backdrop-filter: blur(10px);
+        }
+
+        .edit-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+
+            background: rgba(250, 204, 21, 0.25);
+
+            box-shadow:
+                0 8px 20px rgba(250, 204, 21, 0.25);
+
+            color: white;
         }
 
         .delete-btn {
             padding: 9px 16px;
+
             border-radius: 10px;
 
             background: rgba(239, 68, 68, 0.15);
+
             border: 1px solid rgba(239, 68, 68, 0.3);
 
             color: #fecaca;
 
             cursor: pointer;
+
+            transition: all 0.3s ease;
+
+            backdrop-filter: blur(10px);
+        }
+
+        .delete-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+
+            background: rgba(239, 68, 68, 0.25);
+
+            box-shadow:
+                0 8px 20px rgba(239, 68, 68, 0.3);
+
+            color: white;
         }
 
         .empty {
@@ -325,24 +401,43 @@
 
 <body>
 
+    <!-- TOGGLE BUTTON -->
+
+    <div class="menu-toggle">
+        ☰
+    </div>
+
     <!-- SIDEBAR -->
 
     <div class="sidebar close">
 
-        <div class="menu-toggle">
-            ☰
-        </div>
-
         <nav>
-            <a href="/home">Home</a>
-            <a href="/about">About</a>
-            <a href="/project">Project</a>
-            <a href="/education">Education</a>
-            <a href="/contact">Contact</a>
+
+            <a href="/home">
+                <i class="bi bi-house-door-fill"></i>
+                Home
+            </a>
+
+            <a href="/education">
+                <i class="bi bi-mortarboard-fill"></i>
+                Education
+            </a>
+
+            <a href="/contact">
+                <i class="bi bi-envelope-fill"></i>
+                Contact
+            </a>
+
+            <!-- ADD DATA -->
+
+            <a href="#" onclick="openAddModal()">
+                <i class="bi bi-plus-circle-fill"></i>
+                Add Data
+            </a>
+
         </nav>
 
     </div>
-
     <!-- MAIN CONTENT -->
 
     <div class="main-content">
@@ -350,10 +445,6 @@
         <div class="header">
 
             <h1>Educational History</h1>
-
-            <button class="add-btn" onclick="openAddModal()">
-                + Add Data
-            </button>
 
         </div>
 
@@ -405,12 +496,12 @@
                                     <!-- EDIT -->
 
                                     <button class="edit-btn" onclick="openEditModal(
-                                            '{{ $edu->id }}',
-                                            '{{ $edu->school_name }}',
-                                            '{{ $edu->degree }}',
-                                            '{{ $edu->start_year }}',
-                                            '{{ $edu->end_year }}'
-                                        )">
+                                                    '{{ $edu->id }}',
+                                                    '{{ $edu->school_name }}',
+                                                    '{{ $edu->degree }}',
+                                                    '{{ $edu->start_year }}',
+                                                    '{{ $edu->end_year }}'
+                                                )">
 
                                         Edit
 
@@ -524,7 +615,7 @@
 
     <script>
 
-        // SIDEBAR
+        /* SIDEBAR TOGGLE */
 
         const toggle = document.querySelector('.menu-toggle');
         const sidebar = document.querySelector('.sidebar');
@@ -533,16 +624,11 @@
 
             sidebar.classList.toggle('close');
 
-            if (sidebar.classList.contains('close')) {
-
-                toggle.innerHTML = '☰';
-
-            } else {
-
-                toggle.innerHTML = '|||';
-            }
-        }
-
+            toggle.innerHTML =
+                sidebar.classList.contains('close')
+                    ? '☰'
+                    : '✕';
+        };
         // ADD MODAL
 
         function openAddModal() {

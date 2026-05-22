@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\EducationHistoryController;
+use App\Models\Profile;
 
 Route::get('/', function () {
     return view('welcome');
@@ -32,3 +33,10 @@ Route::put('/education/{id}', [EducationHistoryController::class, 'update'])
 
 Route::delete('/education/{id}', [EducationHistoryController::class, 'destroy'])
     ->name('education.destroy');
+
+    Route::get('/contact', function () {
+
+    $profile = Profile::first();
+
+    return view('contact', compact('profile'));
+});

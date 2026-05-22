@@ -7,6 +7,8 @@ use App\Models\Project;
 use App\Models\Skill;
 use App\Models\Experience;
 use App\Models\Contact;
+use App\Models\Music;
+use App\Models\Anime;
 
 class HomeController extends Controller
 {
@@ -22,6 +24,10 @@ class HomeController extends Controller
 
         $contact = Contact::first();
 
+        $musics = Music::all();
+
+        $animes = Anime::all();
+
         $title = "WELCOME!";
 
         return view('profile', compact(
@@ -30,7 +36,9 @@ class HomeController extends Controller
             'skills',
             'experiences',
             'projects',
-            'contact'
+            'contact',
+            'musics',
+            'animes'
         ));
     }
 }
